@@ -18,5 +18,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # Sin pausa: cada commit nuevo del PR se revisa antes del merge.
+    auto_pause_after_reviewed_commits: 0
 chat:
   auto_reply: true
