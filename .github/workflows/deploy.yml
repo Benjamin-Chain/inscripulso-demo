@@ -3,6 +3,8 @@ name: Tests y demo en GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,8 +12,9 @@ permissions:
   pages: write
   id-token: write
 
+# Los PR solo compilan y prueban; publicar en Pages pasa únicamente al llegar a main.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
@@ -57,11 +60,13 @@ jobs:
           REACT_APP_DEMO_MODE: "true"
           CI: "false"
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: frontend/build
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

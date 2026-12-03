@@ -1,0 +1,22 @@
+# Revisión automática de cada pull request con CodeRabbit (gratis en repos públicos).
+# Mientras el repo tenga menos de 10 estrellas, la revisión se pide comentando: @coderabbitai review
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-ES
+reviews:
+  profile: chill
+  high_level_summary: true
+  poem: false
+  review_status: true
+  request_changes_workflow: false
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!**/*.png"
+    - "!**/*.gif"
+    - "!**/*.jar"
+  auto_review:
+    enabled: true
+    drafts: false
+chat:
+  auto_reply: true
