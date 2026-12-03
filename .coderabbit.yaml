@@ -1,5 +1,6 @@
 # Revisión automática de cada pull request con CodeRabbit (gratis en repos públicos).
-# Mientras el repo tenga menos de 10 estrellas, la revisión se pide comentando: @coderabbitai review
+# Si una revisión no arranca sola (CodeRabbit lo pide en repos con menos de 10 estrellas), se pide comentando: @coderabbitai review
+# Lo que impide un merge sin revisión es la regla de main, que exige el check de CodeRabbit en el último commit.
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: es-ES
 reviews:
@@ -18,7 +19,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
-    # Sin pausa: cada commit nuevo del PR se revisa antes del merge.
+    # Sin pausa: los commits nuevos del PR siguen entrando en la revisión incremental.
     auto_pause_after_reviewed_commits: 0
 chat:
   auto_reply: true
