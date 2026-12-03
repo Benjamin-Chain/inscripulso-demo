@@ -1,0 +1,30 @@
+{
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"utils/*.test.js\"",
+    "migrate:list": "ls -1 migrations/*.js | grep -v template | sed 's/migrations\\///' | sed 's/\\.js$//'",
+    "migrate:add-numero": "node migrations/add-numero-inscripcion.js",
+    "migrate:keep-data": "node migrations/migrate-numero-inscripcion.js",
+    "migrate:fix-booleans": "node migrations/fix-boolean-fields.js",
+    "migrate:init-counter": "node migrations/init-numero-inscripcion-counter.js",
+    "migrate:create-system-config": "node migrations/create-system-config.js",
+    "migrate:split-by-year": "node migrations/split-inscriptos-by-year.js",
+    "migrate:split-by-year:execute": "node migrations/split-inscriptos-by-year.js --execute",
+    "migrate:hermanos": "node run-migration.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.18.1",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.15.3",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.17.2",
+    "xlsx": "^0.18.5"
+  }
+}

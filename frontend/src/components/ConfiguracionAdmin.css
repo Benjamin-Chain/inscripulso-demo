@@ -1,0 +1,160 @@
+.config-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.config-header {
+  margin-bottom: 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.config-header h1 {
+  color: #1a202c;
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.config-header p {
+  color: #718096;
+  margin: 0;
+}
+
+.config-section {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.config-section h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+  color: #1a202c;
+}
+
+.config-section-hint {
+  color: #718096;
+  font-size: 0.9rem;
+  margin: 0 0 1.25rem 0;
+}
+
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.config-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.9rem;
+}
+
+.config-field input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.config-field input:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.config-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-guardar-config {
+  background: #3182ce;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-guardar-config:hover {
+  background: #2c5aa0;
+}
+
+.btn-guardar-config:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}
+
+.config-historial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.config-historial-table th {
+  background: #4a5568;
+  color: white;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+
+.config-historial-table td {
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.config-historial-empty {
+  color: #718096;
+  font-style: italic;
+}
+
+/* Zona de pruebas: borrar todo + reiniciar contador. Deliberadamente muy
+   distinta visualmente del resto (fondo/borde rojo) para que no se confunda
+   con una acción normal de guardado. */
+.config-section-danger {
+  background: #fff5f5;
+  border: 2px solid #feb2b2;
+}
+
+.config-section-danger h2 {
+  color: #c53030;
+}
+
+.btn-peligro {
+  background: #e53e3e;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-peligro:hover {
+  background: #c53030;
+}
+
+.btn-peligro:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}

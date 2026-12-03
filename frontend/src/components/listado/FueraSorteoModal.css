@@ -1,0 +1,33 @@
+.fuera-sorteo-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fuera-sorteo-body label {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.fuera-sorteo-body select,
+.fuera-sorteo-body textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.fuera-sorteo-error {
+  margin: 6px 0 0;
+  color: #dc2626;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .fuera-sorteo-body {
+    padding-left: 24px;
+  }
+}

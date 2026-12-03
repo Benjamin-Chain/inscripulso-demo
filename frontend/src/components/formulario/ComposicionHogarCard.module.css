@@ -1,0 +1,181 @@
+.fieldContainer {
+  margin-top: 8px;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #374151;
+}
+
+.fieldSelect {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  background-color: white;
+  transition: border-color 0.2s ease;
+}
+
+.fieldSelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.fieldInput {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.fieldInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Layout compacto: dos columnas cuando entra, una en mobile */
+.compactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 16px;
+}
+
+/* Badge inline chico para "¿Monoparental?", en vez de un bloque grande */
+.monoparentalBadge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.monoparentalSi {
+  background-color: #fdecea;
+  color: #dc3545;
+}
+
+.monoparentalNo {
+  background-color: #e9f7ef;
+  color: #28a745;
+}
+
+/* Integrantes del hogar: un solo bloque compacto en vez de 3 subsecciones
+   con títulos y bordes separados */
+.integrantesCompact {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: #fafbfc;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.integrantesTitle {
+  font-weight: 600;
+  color: #495057;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.checkboxRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.checkboxPill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 14px;
+  background-color: white;
+  border: 1px solid #d1d5db;
+  color: #495057;
+  transition: all 0.15s ease;
+}
+
+.checkboxPill:has(input:checked) {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+  color: #1565c0;
+}
+
+.checkboxPill input {
+  margin: 0;
+  cursor: pointer;
+  accent-color: #2196f3;
+}
+
+.numbersGroup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.numberField {
+  display: flex;
+  flex-direction: column;
+}
+
+.numberFieldLabel {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 3px;
+  color: #6b7280;
+}
+
+.numberInput {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.numberInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.clarificationGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.clarificationLabel {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.clarificationInput {
+  flex: 1;
+  padding: 4px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}

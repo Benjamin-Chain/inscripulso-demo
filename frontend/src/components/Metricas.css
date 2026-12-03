@@ -1,0 +1,365 @@
+.metricas-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.metricas-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.metricas-header h1 {
+  color: #2d3748;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.metricas-header h1 i {
+  color: #007bff;
+  margin-right: 0.5rem;
+}
+
+.metricas-header p {
+  color: #718096;
+  font-size: 1.1rem;
+}
+
+/* Filtros */
+.metricas-filtros {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.filtros-row {
+  display: flex;
+  gap: 1rem;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.filtro-item {
+  flex: 1;
+  min-width: 200px;
+}
+
+.filtro-item label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.filtro-item input {
+  width: 100%;
+}
+
+/* Resumen general */
+.metricas-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.resumen-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resumen-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.resumen-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.resumen-content h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.resumen-content p {
+  color: #718096;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Secciones de métricas */
+.metricas-section {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.metricas-section h2 {
+  color: #2d3748;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metricas-section h2 i {
+  color: #007bff;
+}
+
+.metricas-section h3 {
+  color: #2d3748;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* Tablas */
+.metricas-table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.table {
+  margin: 0;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: #f8f9fa;
+  color: #2d3748;
+  font-weight: 600;
+  padding: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+  text-align: left;
+}
+
+.table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.voluntario-info strong {
+  color: #2d3748;
+}
+
+.eficiencia-badge {
+  background: #2d3748;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Gráfico de barras */
+.metricas-chart-container {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+
+.chart-container {
+  display: flex;
+  gap: 0.5rem;
+  height: 300px;
+  padding: 1rem 0;
+  overflow-x: auto;
+}
+
+.chart-bar {
+  flex: 1;
+  min-width: 60px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Zona de la barra: el valor queda justo arriba de la barra */
+.bar-track {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 2px solid #cbd5e0;
+}
+
+.bar {
+  width: 100%;
+  background: linear-gradient(to top, #007bff, #0056b3);
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.bar:hover {
+  background: linear-gradient(to top, #0056b3, #003d82);
+}
+
+.bar-value {
+  height: 1.75rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.bar-label {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+/* Insignias numéricas de las tablas: texto blanco sobre fondo oscuro para
+   que el número se lea bien (antes quedaba texto oscuro sobre azul/verde). */
+.metricas-badge {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.metricas-badge--primary {
+  background: #0b5ed7;
+}
+
+.metricas-badge--success {
+  background: #1e7e34;
+}
+
+.metricas-badge--info {
+  background: #0c6a80;
+}
+
+/* Loading y errores */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  color: #718096;
+}
+
+.loading-container p {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
+
+.metricas-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top: 3px solid #3182ce;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .metricas-container {
+    padding: 1rem;
+  }
+  
+  .metricas-header h1 {
+    font-size: 2rem;
+  }
+  
+  .filtros-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .filtro-item {
+    min-width: auto;
+  }
+  
+  .metricas-resumen {
+    grid-template-columns: 1fr;
+  }
+  
+  .chart-container {
+    height: 250px;
+  }
+  
+  .bar-label {
+    font-size: 0.7rem;
+  }
+  
+  .table th,
+  .table td {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .metricas-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .resumen-card {
+    padding: 1rem;
+  }
+  
+  .resumen-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  .resumen-content h3 {
+    font-size: 1.5rem;
+  }
+  
+  .metricas-section {
+    padding: 1rem;
+  }
+}

@@ -1,0 +1,4 @@
+**/node_modules
+frontend/build
+server/.env
+.git

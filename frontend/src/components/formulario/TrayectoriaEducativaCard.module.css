@@ -1,0 +1,300 @@
+/* Compact grid layout for TrayectoriaEducativaCard */
+.compactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* si una etiqueta ocupa 2 líneas, los controles quedan alineados */
+  gap: 2px;
+}
+
+.fieldLabel {
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
+}
+
+.fieldInput {
+  height: 34px;
+  margin: 0; /* anula el margin-bottom global de input/select */
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.fieldInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.fieldSelect {
+  height: 34px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  background-color: white;
+  transition: border-color 0.2s ease;
+}
+
+.fieldSelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Full width fields */
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+/* Conditional field styling */
+.conditionalField {
+  margin-top: 8px;
+  padding: 12px;
+  background-color: #f8fafc;
+  border-radius: 6px;
+  border-left: 3px solid #3b82f6;
+}
+
+/* Special sections */
+.specialSection {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.sectionTitle {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+/* Repetition details */
+.repetitionDetails {
+  margin-left: 16px;
+  margin-bottom: 8px;
+}
+
+.repetitionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.repetitionButton {
+  padding: 4px 8px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.repetitionButton:hover {
+  background-color: #2563eb;
+}
+
+.repetitionCount {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Other centers section */
+.otherCentersSection {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+}
+
+.centerItem {
+  margin-bottom: 16px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.centerItem:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.centerCheckbox {
+  margin: 0; /* anula el margin-bottom global de label */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  user-select: none;
+}
+
+.centerCheckboxInput {
+  margin: 0; /* anula el margin-bottom global de input */
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+.centerYears {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.centerYears span {
+  font-weight: 500;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.yearSelect {
+  height: 34px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  background-color: white;
+  transition: border-color 0.2s ease;
+  min-width: 100px;
+}
+
+.yearSelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Validation errors */
+.validationErrors {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #fef2f2;
+  border: 2px solid #ef4444;
+  border-radius: 8px;
+}
+
+.errorMessage {
+  color: #991b1b;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.errorMessage:last-child {
+  margin-bottom: 0;
+}
+
+/* Button container */
+.buttonContainer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  grid-column: 1 / -1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .compactGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .fullWidth {
+    grid-column: 1;
+  }
+  
+  .buttonContainer {
+    grid-column: 1;
+  }
+  
+  .specialSection {
+    grid-column: 1;
+  }
+  
+  .otherCentersSection {
+    grid-column: 1;
+  }
+  
+  .centerYears {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* Required field indicator */
+.fieldLabel::after {
+  content: " *";
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.fieldLabel.optional::after {
+  content: "";
+}
+
+/* Special styling for special needs question - IMPORTANT AND REQUIRED */
+.specialNeedsSection {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding: 24px;
+  background-color: #fff8e1;
+  border: 3px solid #ff6b6b;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.2);
+}
+
+.specialNeedsLabel {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #d32f2f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.specialNeedsSelect {
+  height: auto;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border: 2px solid #ff6b6b;
+  margin-top: 8px;
+}
+
+.specialNeedsSelect:focus {
+  border-color: #d32f2f;
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+} 

@@ -1,0 +1,49 @@
+.contenedor {
+  margin-top: 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+  font-size: 13px;
+}
+
+.resumen {
+  cursor: pointer;
+  padding: 8px 12px;
+  font-weight: 500;
+  color: #1a3e8a;
+}
+
+.cuerpo {
+  padding: 0 12px 12px;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.tabla th,
+.tabla td {
+  padding: 6px 10px;
+  border: 1px solid #e9ecef;
+  text-align: left;
+}
+
+.tabla th {
+  background-color: #f1f3f5;
+  font-weight: 600;
+  color: #495057;
+}
+
+.filaActual td {
+  background-color: #e3f2fd;
+  font-weight: 600;
+}
+
+.nota {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #6c757d;
+  font-style: italic;
+}

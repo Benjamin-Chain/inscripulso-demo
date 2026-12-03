@@ -1,0 +1,293 @@
+const { tienePension } = require('./pension');
+const { leerHogar } = require('./hogar');
+
+// Function to generate SQL content from inscriptos data
+function generateInscriptosSQL(inscriptos) {
+  const timestamp = new Date().toISOString();
+  const totalRecords = inscriptos.length;
+  
+  let sqlContent = `-- SQL Backup of Inscriptos Data
+-- Generated: ${timestamp}
+-- Total Records: ${totalRecords}
+-- Database: MongoDB Collection -> SQL INSERT statements
+
+-- Create table structure (for reference)
+-- Note: This is a MongoDB collection export, adjust table structure as needed
+CREATE TABLE IF NOT EXISTS inscriptos (
+    _id VARCHAR(24) PRIMARY KEY,
+    nombre1 VARCHAR(255),
+    nombre2 VARCHAR(255),
+    apellido1 VARCHAR(255),
+    apellido2 VARCHAR(255),
+    fechaNacimiento VARCHAR(255),
+    condicionalEdadAutorizado BOOLEAN,
+    sexo VARCHAR(50),
+    ci VARCHAR(50),
+    domicilio VARCHAR(500),
+    barrio VARCHAR(255),
+    barrioAclarar VARCHAR(255),
+    zonaTolerancia VARCHAR(255),
+    fueraDeZonaAutorizado BOOLEAN,
+    telFijo VARCHAR(50),
+    cel1 VARCHAR(50),
+    cel2 VARCHAR(50),
+    cel3 VARCHAR(50),
+    inscriptor VARCHAR(255),
+    parentesco VARCHAR(255),
+    escuelaAnioActual VARCHAR(255),
+    escuelaAnioActualExtendido VARCHAR(255),
+    escuelaUltimo VARCHAR(255),
+    ultimoCentro VARCHAR(255),
+    ultimoCentroAclarar VARCHAR(255),
+    escuelaP VARCHAR(255),
+    necesidadesEducativas VARCHAR(255),
+    necesidadesEducativasAclarar VARCHAR(255),
+    caif BOOLEAN,
+    caifInicio VARCHAR(255),
+    caifFin VARCHAR(255),
+    clubNinos BOOLEAN,
+    clubNinosInicio VARCHAR(255),
+    clubNinosFin VARCHAR(255),
+    clubDeportivo BOOLEAN,
+    clubDeportivoInicio VARCHAR(255),
+    clubDeportivoFin VARCHAR(255),
+    centroEducativoRecreativo BOOLEAN,
+    centroEducativoRecreativoInicio VARCHAR(255),
+    centroEducativoRecreativoFin VARCHAR(255),
+    monoparental VARCHAR(255),
+    madre BOOLEAN,
+    padre BOOLEAN,
+    madrastra BOOLEAN,
+    padrastro BOOLEAN,
+    abuelos VARCHAR(255),
+    abuelas VARCHAR(255),
+    cantHermanos VARCHAR(255),
+    cantHermanas VARCHAR(255),
+    cantOtrosAdultos VARCHAR(255),
+    cantOtrosMenores VARCHAR(255),
+    aclaraciones TEXT,
+    discapacidad VARCHAR(255),
+    cantMenores VARCHAR(255),
+    totalIntegrantesHogar VARCHAR(255),
+    ingresos VARCHAR(255),
+    ingresosAclarar VARCHAR(255),
+    planEquidad BOOLEAN,
+    tarjetaUruguaySocial BOOLEAN,
+    asignacionFamiliar BOOLEAN,
+    trabajo VARCHAR(255),
+    vivienda VARCHAR(255),
+    viviendaAclarar VARCHAR(255),
+    gastoVivienda VARCHAR(255),
+    vehiculo VARCHAR(255),
+    vehiculoTipo VARCHAR(255),
+    vehiculoMarca VARCHAR(255),
+    vehiculoModelo VARCHAR(255),
+    vehiculoAnio VARCHAR(255),
+    vehiculoAclaraciones TEXT,
+    nivelEducativoMadre VARCHAR(255),
+    nivelEducativoPadre VARCHAR(255),
+    otroResponsable VARCHAR(255),
+    otroResponsableQuien VARCHAR(255),
+    otroResponsableNivel VARCHAR(255),
+    propuestaEducativa VARCHAR(255),
+    extensionHoraria VARCHAR(255),
+    cercania VARCHAR(255),
+    seguridad VARCHAR(255),
+    otraRazon VARCHAR(255),
+    razonElegirInstitucion TEXT,
+    razonElegirInstitucionOtra VARCHAR(255),
+    otraRazonAclarar VARCHAR(255),
+    ultimoAnioCentroEstudios VARCHAR(255),
+    trabajoFuturo VARCHAR(255),
+    trabajoFuturoTipo VARCHAR(255),
+    cantidadHermanosInscriben VARCHAR(255),
+    hermanosInscriben TEXT,
+    hermano1Nombre VARCHAR(255),
+    hermano1Sexo VARCHAR(10),
+    hermano1Nivel VARCHAR(255),
+    hermano1Cedula VARCHAR(255),
+    hermano2Nombre VARCHAR(255),
+    hermano2Sexo VARCHAR(10),
+    hermano2Nivel VARCHAR(255),
+    hermano2Cedula VARCHAR(255),
+    hermano3Nombre VARCHAR(255),
+    hermano3Sexo VARCHAR(10),
+    hermano3Nivel VARCHAR(255),
+    hermano3Cedula VARCHAR(255),
+    hermanoCentroPrimaria VARCHAR(255),
+    hermanoCentroPrimariaNombre VARCHAR(255),
+    hermanoCentroPrimariaApellido VARCHAR(255),
+    hermanoCentroPrimariaNivel VARCHAR(255),
+    hermanoCentroPrimariaGrupo VARCHAR(255),
+    hermanoCentroPrimariaIngreso VARCHAR(255),
+    funcionario VARCHAR(255),
+    observaciones TEXT,
+    estratoSocioeconomico VARCHAR(50),
+    estadoCondicional BOOLEAN,
+    razonesCondicional TEXT,
+    numeroInscripcion INT,
+    estado VARCHAR(50),
+    fechaInscripcion DATETIME,
+    createdBy VARCHAR(24),
+    createdBy_nombre VARCHAR(255),
+    createdBy_username VARCHAR(255),
+    createdAt DATETIME,
+    updatedAt DATETIME
+);
+
+-- Insert data
+`;
+
+  // Helper function to escape SQL strings
+  function escapeSQL(str) {
+    if (str === null || str === undefined) return 'NULL';
+    return `'${String(str).replace(/'/g, "''")}'`;
+  }
+
+  // Helper function to convert boolean to SQL
+  function boolToSQL(bool) {
+    if (bool === null || bool === undefined) return 'NULL';
+    return bool ? 'TRUE' : 'FALSE';
+  }
+
+  // Generate INSERT statements for each inscripto
+  inscriptos.forEach((inscripto, index) => {
+    const obj = inscripto.toObject();
+    const hogar = leerHogar(obj);
+    
+    sqlContent += `INSERT INTO inscriptos VALUES (
+${escapeSQL(obj._id)},
+${escapeSQL(obj.nombre1)},
+${escapeSQL(obj.nombre2)},
+${escapeSQL(obj.apellido1)},
+${escapeSQL(obj.apellido2)},
+${escapeSQL(obj.fechaNacimiento)},
+${obj.condicionalEdadAutorizado ? 'TRUE' : 'FALSE'},
+${escapeSQL(obj.sexo)},
+${escapeSQL(obj.ci)},
+${escapeSQL(obj.domicilio)},
+${escapeSQL(obj.barrio)},
+${escapeSQL(obj.barrioAclarar)},
+${escapeSQL(obj.zonaTolerancia)},
+${obj.fueraDeZonaAutorizado ? 'TRUE' : 'FALSE'},
+${escapeSQL(obj.telFijo)},
+${escapeSQL(obj.cel1)},
+${escapeSQL(obj.cel2)},
+${escapeSQL(obj.cel3)},
+${escapeSQL(obj.inscriptor)},
+${escapeSQL(obj.parentesco)},
+${escapeSQL(obj.escuelaAnioActual)},
+${escapeSQL(obj.escuelaAnioActualExtendido)},
+${escapeSQL(obj.escuelaUltimo)},
+${escapeSQL(obj.ultimoCentro)},
+${escapeSQL(obj.ultimoCentroAclarar)},
+${escapeSQL(obj.escuelaP)},
+${escapeSQL(obj.necesidadesEducativas)},
+${escapeSQL(obj.necesidadesEducativasAclarar)},
+${boolToSQL(obj.caif)},
+${escapeSQL(obj.caifInicio)},
+${escapeSQL(obj.caifFin)},
+${boolToSQL(obj.clubNinos)},
+${escapeSQL(obj.clubNinosInicio)},
+${escapeSQL(obj.clubNinosFin)},
+${boolToSQL(obj.clubDeportivo)},
+${escapeSQL(obj.clubDeportivoInicio)},
+${escapeSQL(obj.clubDeportivoFin)},
+${boolToSQL(obj.centroEducativoRecreativo)},
+${escapeSQL(obj.centroEducativoRecreativoInicio)},
+${escapeSQL(obj.centroEducativoRecreativoFin)},
+${escapeSQL(obj.monoparental)},
+${boolToSQL(obj.madre)},
+${boolToSQL(obj.padre)},
+${boolToSQL(obj.madrastra)},
+${boolToSQL(obj.padrastro)},
+${escapeSQL(hogar.abuelos)},
+${escapeSQL(hogar.abuelas)},
+${escapeSQL(hogar.hermanos)},
+${escapeSQL(hogar.hermanas)},
+${escapeSQL(hogar.otrosAdultos)},
+${escapeSQL(hogar.otrosMenores)},
+${escapeSQL(hogar.aclaraciones)},
+${escapeSQL(obj.discapacidad)},
+${escapeSQL(hogar.menores)},
+${escapeSQL(obj.totalIntegrantesHogar)},
+${escapeSQL(obj.ingresos)},
+${escapeSQL(obj.ingresosAclarar)},
+${boolToSQL(tienePension(obj))},
+${boolToSQL(obj.tarjetaUruguaySocial)},
+${boolToSQL(obj.asignacionFamiliar)},
+${escapeSQL(obj.trabajo)},
+${escapeSQL(obj.vivienda)},
+${escapeSQL(obj.viviendaAclarar)},
+${escapeSQL(obj.gastoVivienda)},
+${escapeSQL(obj.vehiculo)},
+${escapeSQL(obj.vehiculoTipo)},
+${escapeSQL(obj.vehiculoMarca)},
+${escapeSQL(obj.vehiculoModelo)},
+${escapeSQL(obj.vehiculoAnio)},
+${escapeSQL(obj.vehiculoAclaraciones)},
+${escapeSQL(obj.nivelEducativoMadre)},
+${escapeSQL(obj.nivelEducativoPadre)},
+${escapeSQL(obj.otroResponsable)},
+${escapeSQL(obj.otroResponsableQuien)},
+${escapeSQL(obj.otroResponsableNivel)},
+${escapeSQL(Array.isArray(obj.razonElegirInstitucion) && obj.razonElegirInstitucion.includes('propuestaEducativa') ? 'SÍ' : 'NO')},
+${escapeSQL(Array.isArray(obj.razonElegirInstitucion) && obj.razonElegirInstitucion.includes('extensionHoraria') ? 'SÍ' : 'NO')},
+${escapeSQL(Array.isArray(obj.razonElegirInstitucion) && obj.razonElegirInstitucion.includes('cercania') ? 'SÍ' : 'NO')},
+${escapeSQL(Array.isArray(obj.razonElegirInstitucion) && obj.razonElegirInstitucion.includes('seguridad') ? 'SÍ' : 'NO')},
+${escapeSQL(Array.isArray(obj.razonElegirInstitucion) && obj.razonElegirInstitucion.includes('otra') ? 'SÍ' : 'NO')},
+${escapeSQL(JSON.stringify(obj.razonElegirInstitucion))},
+${escapeSQL(obj.razonElegirInstitucionOtra)},
+${escapeSQL(obj.otraRazonAclarar)},
+${escapeSQL(obj.ultimoAnioCentroEstudios)},
+${escapeSQL(obj.trabajoFuturo)},
+${escapeSQL(obj.trabajoFuturoTipo)},
+${escapeSQL(obj.cantidadHermanosInscriben)},
+${escapeSQL(JSON.stringify(obj.hermanosInscriben))},
+${escapeSQL(obj.hermano1Nombre)},
+${escapeSQL(obj.hermano1Sexo)},
+${escapeSQL(obj.hermano1Nivel)},
+${escapeSQL(obj.hermano1Cedula)},
+${escapeSQL(obj.hermano2Nombre)},
+${escapeSQL(obj.hermano2Sexo)},
+${escapeSQL(obj.hermano2Nivel)},
+${escapeSQL(obj.hermano2Cedula)},
+${escapeSQL(obj.hermano3Nombre)},
+${escapeSQL(obj.hermano3Sexo)},
+${escapeSQL(obj.hermano3Nivel)},
+${escapeSQL(obj.hermano3Cedula)},
+${escapeSQL(obj.hermanoCentroPrimaria)},
+${escapeSQL(obj.hermanoCentroPrimariaNombre)},
+${escapeSQL(obj.hermanoCentroPrimariaApellido)},
+${escapeSQL(obj.hermanoCentroPrimariaNivel)},
+${escapeSQL(obj.hermanoCentroPrimariaGrupo)},
+${escapeSQL(obj.hermanoCentroPrimariaIngreso)},
+${escapeSQL(obj.funcionario)},
+${escapeSQL(obj.observaciones)},
+${escapeSQL(obj.estratoSocioeconomico)},
+${boolToSQL(obj.estadoCondicional)},
+${escapeSQL(Array.isArray(obj.razonesCondicional) ? obj.razonesCondicional.join(', ') : obj.razonesCondicional)},
+${obj.numeroInscripcion || 'NULL'},
+${escapeSQL(obj.estado)},
+${obj.fechaInscripcion ? `'${new Date(obj.fechaInscripcion).toISOString()}'` : 'NULL'},
+${escapeSQL(obj.createdBy?._id || obj.createdBy)},
+${escapeSQL(obj.createdBy?.nombre)},
+${escapeSQL(obj.createdBy?.username)},
+${obj.createdAt ? `'${new Date(obj.createdAt).toISOString()}'` : 'NULL'},
+${obj.updatedAt ? `'${new Date(obj.updatedAt).toISOString()}'` : 'NULL'}
+);`;
+
+    if (index < inscriptos.length - 1) {
+      sqlContent += '\n\n';
+    }
+  });
+
+  sqlContent += `\n\n-- End of backup
+-- Generated ${totalRecords} records on ${timestamp}`;
+
+  return sqlContent;
+}
+
+module.exports = {
+  generateInscriptosSQL
+};

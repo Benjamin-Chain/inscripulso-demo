@@ -1,0 +1,67 @@
+.demo-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1050;
+  max-width: min(440px, calc(100vw - 32px));
+  background: #e8f4f7;
+  border: 1px solid #1f7a8c;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(22, 48, 74, 0.18);
+  overflow: hidden;
+  color: #16304a;
+  font-size: 0.9rem;
+}
+.demo-banner-row,
+.demo-banner-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 6px 14px;
+}
+.demo-banner-row span,
+.demo-banner-aviso span {
+  flex: 1 1 240px;
+}
+.demo-banner button {
+  border: 1px solid #1f7a8c;
+  background: #fff;
+  color: #16304a;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+.demo-banner-aviso {
+  background: #fff5d6;
+  border-top: 1px solid #f4b942;
+}
+.demo-banner-aviso button {
+  border: 0;
+  background: transparent;
+}
+.demo-credenciales {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px dashed #1f7a8c;
+  border-radius: 8px;
+  background: #f3fafb;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.demo-credenciales button {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #1f7a8c;
+  border-radius: 6px;
+  background: #fff;
+  color: #16304a;
+  text-align: left;
+  cursor: pointer;
+}
+.demo-credenciales code {
+  color: #1f7a8c;
+}

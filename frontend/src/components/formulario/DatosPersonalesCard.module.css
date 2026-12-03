@@ -1,0 +1,81 @@
+.compactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 16px;
+  margin-bottom: 16px;
+}
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fieldLabel {
+  display: block;
+  font-weight: 500;
+  color: #374151;
+  font-size: 13px;
+}
+
+.fieldInput {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.fieldInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.fieldSelect {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  background-color: white;
+  transition: border-color 0.2s ease;
+}
+
+.fieldSelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  grid-column: 1 / -1;
+}
+
+/* Required field indicator */
+.fieldLabel::after {
+  content: " *";
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.fieldLabel.optional::after {
+  content: "";
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .compactGrid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .buttonContainer {
+    grid-column: 1;
+  }
+} 
